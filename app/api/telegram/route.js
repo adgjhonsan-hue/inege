@@ -8,8 +8,8 @@ export async function POST(request) {
     const chatId = process.env.TELEGRAM_CHAT_ID;
 
     if (!botToken || !chatId) {
-      console.warn('Telegram env vars missing');
-      return NextResponse.json({ ok: true });
+      console.error('Telegram env vars missing: TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil');
+      return NextResponse.json({ ok: false, error: 'Bot config eksik' }, { status: 500 });
     }
 
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
